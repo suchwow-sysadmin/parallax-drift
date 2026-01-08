@@ -2,12 +2,11 @@
 
 ## Decentralization + Moderation Engine + Anonymized Micropayments
 
-_Note: README and PRD are currently the same document._
+*Note: README and PRD are currently the same document.*
 
-_Project is in mid-MVP phase development on a private repo. MVP and all later
-phases are intended for public release._
+*Project is in mid-MVP phase development on a private repo. MVP and all later phases are intended for public release.*
 
-_Actively seeking contributors._
+*Actively seeking contributors.*
 
 ---
 
@@ -66,7 +65,7 @@ crisis.
 ### 2.1 De-platforming Resistance > Decentralization Ideology
 
 Decentralization is the _mechanism_, not the _goal_. Every architectural
-decision should be evaluated against: "Does this make it harder to de-platform
+decision should be evaluated against an affirmative answer to: "Does this make it harder to de-platform
 users?"
 
 Acceptable compromises:
@@ -83,7 +82,7 @@ Unacceptable compromises:
 
 ### 2.2 Token Philosophy
 
-LBRY died because of token economics creating regulatory exposure. If this
+Many projects have died because of token economics creating regulatory exposure. If this
 project uses tokens:
 
 - Prioritize utility over speculation
@@ -96,7 +95,7 @@ Funding structure TBD - architecture first, funding later.
 
 ### 2.3 Operator Anonymity
 
-The developer(s) must remain anonymous. Tornado Cash precedent shows that even
+The developer(s) ideally remain anonymous. Tornado Cash precedent shows that even
 legal, open-source code can result in imprisonment. Architecture must support:
 
 - Anonymous development and deployment
@@ -361,6 +360,7 @@ Q4 2025)
 - Domain fronting alternatives
 
 ### 5.6 Technology Stack
+
 
 | Component          | Technology              | Rationale                     |
 | ------------------ | ----------------------- | ----------------------------- |
@@ -863,6 +863,7 @@ Migration to decentralized moderation via the "Quorum of Five" architecture.
 
 **Content Taxonomy:**
 
+
 | Category | Threshold     | Meaning                                       |
 | -------- | ------------- | --------------------------------------------- |
 | FACTUAL  | 5/5 unanimous | Verifiably true, sources checkable            |
@@ -905,6 +906,7 @@ Migration to decentralized moderation via the "Quorum of Five" architecture.
 **Implementation with Open-Source Models:**
 
 Each "engine" is an open-source LLM with a specialized system prompt:
+
 
 | Engine                | Candidate Models | Role                                   |
 | --------------------- | ---------------- | -------------------------------------- |
@@ -1113,12 +1115,12 @@ User clicks content
 
 **Deliverables:**
 
-- [ ] Anonymous VPS provisioned and hardened
-- [ ] GitLab CE deployed and configured
-- [ ] CI/CD pipeline skeleton
-- [ ] Livepeer Studio integration
-- [ ] Basic video upload → transcode → playback flow
-- [ ] Simple web player (HLS.js)
+- [ ]  Anonymous VPS provisioned and hardened
+- [ ]  GitLab CE deployed and configured
+- [ ]  CI/CD pipeline skeleton
+- [ ]  Livepeer Studio integration
+- [ ]  Basic video upload → transcode → playback flow
+- [ ]  Simple web player (HLS.js)
 
 **Centralization Compromises:**
 
@@ -1138,11 +1140,11 @@ User clicks content
 
 **Deliverables:**
 
-- [ ] Wallet connection (wagmi/viem)
-- [ ] ENS resolution for creator names
-- [ ] Payment smart contract (audited)
-- [ ] Creator dashboard (balance, withdrawals)
-- [ ] Per-view or tip payment flow
+- [ ]  Wallet connection (wagmi/viem)
+- [ ]  ENS resolution for creator names
+- [ ]  Payment smart contract (audited)
+- [ ]  Creator dashboard (balance, withdrawals)
+- [ ]  Per-view or tip payment flow
 
 **Centralization Compromises:**
 
@@ -1161,11 +1163,11 @@ User clicks content
 
 **Deliverables:**
 
-- [ ] Storj integration for hot storage
-- [ ] Arweave integration for archival
-- [ ] IPFS CID generation for all content
-- [ ] Multiple gateway deployments
-- [ ] Automatic failover between gateways
+- [ ]  Storj integration for hot storage
+- [ ]  Arweave integration for archival
+- [ ]  IPFS CID generation for all content
+- [ ]  Multiple gateway deployments
+- [ ]  Automatic failover between gateways
 
 **Centralization Compromises:**
 
@@ -1184,12 +1186,12 @@ User clicks content
 
 **Deliverables:**
 
-- [ ] Hash matching integration (known-bad content)
-- [ ] Single-model AI pre-screening (Llama 3)
-- [ ] Human review queue interface
-- [ ] Admin takedown capability
-- [ ] Content warning system
-- [ ] Basic appeal form
+- [ ]  Hash matching integration (known-bad content)
+- [ ]  Single-model AI pre-screening (Llama 3)
+- [ ]  Human review queue interface
+- [ ]  Admin takedown capability
+- [ ]  Content warning system
+- [ ]  Basic appeal form
 
 **Centralization Compromises:**
 
@@ -1209,12 +1211,12 @@ User clicks content
 
 **Deliverables:**
 
-- [ ] Production hardening
-- [ ] Load testing (target: 5k concurrent)
-- [ ] Monitoring and alerting
-- [ ] Basic documentation
-- [ ] Landing page with value proposition
-- [ ] Beta creator onboarding
+- [ ]  Production hardening
+- [ ]  Load testing (target: 5k concurrent)
+- [ ]  Monitoring and alerting
+- [ ]  Basic documentation
+- [ ]  Landing page with value proposition
+- [ ]  Beta creator onboarding
 
 **Success Criteria:**
 
@@ -1229,12 +1231,12 @@ User clicks content
 
 **Deliverables:**
 
-- [ ] Moderation Engine deployed (Llama 3.1 70B)
-- [ ] Specialized system prompt for ethics/policy
-- [ ] Autonomous Tier 2 screening
-- [ ] Decision logging and audit trail
-- [ ] Signature haiku verification
-- [ ] Human review reduced to Tier 3+
+- [ ]  Moderation Engine deployed (Llama 3.1 70B)
+- [ ]  Specialized system prompt for ethics/policy
+- [ ]  Autonomous Tier 2 screening
+- [ ]  Decision logging and audit trail
+- [ ]  Signature haiku verification
+- [ ]  Human review reduced to Tier 3+
 
 **Success Criteria:**
 
@@ -1249,11 +1251,11 @@ User clicks content
 
 **Deliverables:**
 
-- [ ] Attribution Sovereign deployed (Mistral Large)
-- [ ] Epistemic Validator deployed (DeepSeek V3)
-- [ ] 3-member voting protocol
-- [ ] Dissent documentation
-- [ ] Public voting record (transparency)
+- [ ]  Attribution Sovereign deployed (Mistral Large)
+- [ ]  Epistemic Validator deployed (DeepSeek V3)
+- [ ]  3-member voting protocol
+- [ ]  Dissent documentation
+- [ ]  Public voting record (transparency)
 
 **Success Criteria:**
 
@@ -1267,11 +1269,11 @@ User clicks content
 
 **Deliverables:**
 
-- [ ] Linguistic Arbiter deployed (Qwen 2.5 72B)
-- [ ] Artistic Interpreter deployed (Command R+)
-- [ ] Full voting thresholds (5/5, 4/5, 3/5)
-- [ ] FACTUAL/FAKE/ART taxonomy live
-- [ ] Appeal system with Quorum re-evaluation
+- [ ]  Linguistic Arbiter deployed (Qwen 2.5 72B)
+- [ ]  Artistic Interpreter deployed (Command R+)
+- [ ]  Full voting thresholds (5/5, 4/5, 3/5)
+- [ ]  FACTUAL/FAKE/ART taxonomy live
+- [ ]  Appeal system with Quorum re-evaluation
 
 **Success Criteria:**
 
@@ -1286,12 +1288,12 @@ User clicks content
 
 **Deliverables:**
 
-- [ ] P2P Media Loader integration (hybrid CDN/P2P)
-- [ ] DHT-based discovery
-- [ ] Tor .onion access
-- [ ] ZK payments (Aztec)
-- [ ] Operator documentation and incentives
-- [ ] Multi-operator network
+- [ ]  P2P Media Loader integration (hybrid CDN/P2P)
+- [ ]  DHT-based discovery
+- [ ]  Tor .onion access
+- [ ]  ZK payments (Aztec)
+- [ ]  Operator documentation and incentives
+- [ ]  Multi-operator network
 
 ### Phase 10: Decentralized Quorum (Post-MVP, +24 weeks)
 
@@ -1299,11 +1301,11 @@ User clicks content
 
 **Deliverables:**
 
-- [ ] Multiple independent Quorum operators
-- [ ] Geographic distribution requirements
-- [ ] Cross-operator consensus protocol
-- [ ] Model rotation/governance system
-- [ ] Fully reproducible moderation decisions
+- [ ]  Multiple independent Quorum operators
+- [ ]  Geographic distribution requirements
+- [ ]  Cross-operator consensus protocol
+- [ ]  Model rotation/governance system
+- [ ]  Fully reproducible moderation decisions
 
 **Success Criteria:**
 
@@ -1315,6 +1317,7 @@ User clicks content
 ---
 
 ## 9. Risk Register
+
 
 | Risk                                  | Likelihood | Impact   | Mitigation                                           |
 | ------------------------------------- | ---------- | -------- | ---------------------------------------------------- |
