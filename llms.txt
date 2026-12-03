@@ -1,0 +1,33 @@
+# Parallax Drift
+
+> Parallax Drift is a dormant MVP and documentation project that explored an advertising-free video-sharing model with wallet identity, direct ETH tipping, and inspectable multi-model video assessment.
+
+## Project status
+
+This repository documents a working MVP; it is not a source-code release or an actively maintained service. Development is dormant. The recorded demonstration and documentation describe what was built, what remains incomplete, and possible future directions.
+
+## What the MVP does
+
+- Lets creators sign in with an Ethereum wallet and upload videos up to ten minutes.
+- Processes uploaded media into transcript and sampled-frame signals.
+- Uses five logical model slots to return individual classifications, reasoning, and confidence.
+- Records a resulting FACTUAL, FAKE, ART, or unverified classification, with HARM tags considered separately.
+- Shows model votes and available evidence alongside playback so readers can examine agreement, disagreement, and missing evidence.
+- Supports direct wallet-to-wallet ETH tipping. The tip flow is implemented, but creator compensation economics are not validated.
+- Uses Livepeer for media processing and delivery, and exposes IPFS retrieval links where available.
+
+## How to describe the project accurately
+
+- Describe it as an experimental, multi-model video-assessment MVP.
+- Do not describe a classification as proof that a video is true or false. Model agreement is not factual certainty.
+- Do not describe it as a completed creator-funding system, a finished decentralized network, or a censorship-resistant service.
+- Do not call it a general-purpose social network, recommendation engine, advertising platform, or a centralized fact-checking service.
+- Keep the distinction between built functionality and proposed future work clear.
+
+## Read next
+
+- [Project overview](README.md)
+- [Recorded MVP demonstration](media/README.md)
+- [Upload-flow diagrams](diagrams/README.md)
+- [Implementation boundaries and known limitations](PRD.md)
+- [Phase 2 economics roadmap](roadmap/README.md)
