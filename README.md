@@ -1,5 +1,9 @@
 # Parallax Drift
 
+<p align="center">
+  <a href="media/README.md"><img src="media/website_assets/hero-16x7.png" alt="Parallax Drift" width="100%"></a>
+</p>
+
 Parallax Drift is a working video-sharing MVP exploring an advertising-free way
 to support creators, assess factual claims against retrieved evidence, and make
 automated content judgments inspectable. It combines wallet identity, direct ETH
@@ -37,7 +41,7 @@ be located in the EU.
 
 Start with the **[recorded MVP demonstration](media/README.md)**: wallet
 sign-in, video upload, visible model votes, IPFS retrieval and direct ETH
-tipping. The recording is being prepared for public release.
+tipping. The reviewed public recording is included in this repository.
 
 A live MVP remains at **[parallaxdrift.net](https://parallaxdrift.net)**, behind
 a password gate. **Serious inquiries only: please reach out to the repository
