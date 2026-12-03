@@ -18,13 +18,14 @@ as hate speech (itself being subject to the Overton window and cultural
 differences.) Automated "fact-checking" in practice is a significant challenge
 that we are attempting to establish as possible, reliable, and transparently
 reproducible, with our bar for a "factual" tag unanimous model consensus that
-even takes into account failover situations with fewer than 5 quroum models
-operating. A major goal of this platform is to systematically eliminate "fake
-news" through a implementation as bias-free as possible, but we also must issue
-the caveat that even the current implementation could be flawed, as well as
-future bugs, mistakes and hacks incorrectly categorizing content. We seek
-feedback, suggestions, and assistance identifying such faults throughout the
-platform, although we realize this current presentation is conceptual.
+even takes into account failover situations with fewer than 5 quorum models
+operating. Model consensus is not necessarily proof that a claim is true; one of
+the major goals of this platform is to systematically eliminate "fake news"
+through an implementation as bias-free as possible, but we also must issue the
+caveat that even the current implementation could be flawed, as well as future
+bugs, mistakes and hacks incorrectly categorizing content. We seek feedback,
+suggestions, and assistance identifying such faults throughout the platform,
+realizing this current presentation is conceptual.
 
 The upload path applies safety screening and can block or flag prohibited
 content; screening is not a guarantee that all CSAM or illegal-everywhere

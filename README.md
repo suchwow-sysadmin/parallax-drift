@@ -28,7 +28,7 @@ illegal-everywhere content and malicious behavior. We strive to be as
 transparent as possible while also protecting the platform and keeping our
 options open regarding the as-yet-unvalidated economics model. Hosting/inference
 costs add up, constant patches and bugfixing are estimated to require at least 2
-full-time developers.
+full-time developers, and common methods such as VC financing are not an option.
 
 A specific plan exists to cleanly separate open-sourced code for transparency
 and reproducibility of bias-prone functions.
