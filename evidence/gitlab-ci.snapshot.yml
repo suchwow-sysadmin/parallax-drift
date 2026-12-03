@@ -1,0 +1,245 @@
+# Historical configuration evidence only; not an executable public CI setup.
+# Source: private GitLab stage, cba197651a813f1fd76222d5eefd87da6f6b894d.
+# Original comment-only/blank lines removed; all other lines preserved exactly.
+# Original SHA-256: a07c111ddea77387a8d1c018f04b5e1d84c80d36a50080d9b49522dfd5564a1d
+# No credentials or execution results are included. See ../ci/README.md.
+stages:
+  - lint
+  - security
+  - test
+  - build
+  - deploy
+variables:
+  NODE_VERSION: '22'
+.npm-cache:
+  cache:
+    key: npm-${CI_COMMIT_REF_SLUG}
+    paths:
+      - .npm/
+    policy: pull-push
+  before_script:
+    - npm ci --cache .npm
+.rules:code-paths:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+      changes:
+        - "apps/**/*"
+        - "packages/**/*"
+        - "scripts/**/*"
+        - "infra/**/*"
+        - ".do/**/*"
+        - "Dockerfile"
+        - "package.json"
+        - "package-lock.json"
+        - ".gitlab-ci.yml"
+        - "vercel.json"
+        - "tsconfig*.json"
+        - "vitest.config.*"
+        - ".claude/scripts/**/*"
+    - if: '$CI_COMMIT_BRANCH == "main"'
+      changes:
+        - "apps/**/*"
+        - "packages/**/*"
+        - "scripts/**/*"
+        - "infra/**/*"
+        - ".do/**/*"
+        - "Dockerfile"
+        - "package.json"
+        - "package-lock.json"
+        - ".gitlab-ci.yml"
+        - "vercel.json"
+        - "tsconfig*.json"
+        - "vitest.config.*"
+        - ".claude/scripts/**/*"
+    - if: '$CI_COMMIT_BRANCH == "stage"'
+      changes:
+        - "apps/**/*"
+        - "packages/**/*"
+        - "scripts/**/*"
+        - "infra/**/*"
+        - ".do/**/*"
+        - "Dockerfile"
+        - "package.json"
+        - "package-lock.json"
+        - ".gitlab-ci.yml"
+        - "vercel.json"
+        - "tsconfig*.json"
+        - "vitest.config.*"
+        - ".claude/scripts/**/*"
+    - if: '$CI_COMMIT_BRANCH =~ /^hotfix\//'
+lint:
+  stage: lint
+  image: node:${NODE_VERSION}
+  extends:
+    - .npm-cache
+    - .rules:code-paths
+  before_script:
+    - npm ci --ignore-scripts --cache .npm
+  script:
+    - npm run lint
+security:audit:
+  stage: security
+  image: node:${NODE_VERSION}
+  extends:
+    - .npm-cache
+    - .rules:code-paths
+  script:
+    - npm ci --ignore-scripts --cache .npm
+    - npm audit --omit=dev --audit-level=critical
+  allow_failure: false
+security:snyk:
+  stage: security
+  image: node:${NODE_VERSION}
+  extends: .npm-cache
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+      changes:
+        - "package.json"
+        - "package-lock.json"
+    - if: '$CI_PIPELINE_SOURCE == "schedule"'
+  script:
+    - npm install -g snyk
+    - |
+      set +e
+      snyk test --severity-threshold=critical
+      SNYK_RC=$?
+      set -e
+      case "$SNYK_RC" in
+        0) echo "Snyk: clean — no high+ vulns" ;;
+        1) SNYK_FAILED=1 ;;
+        *) echo "Snyk could not complete (exit $SNYK_RC) — auth/infra, not a findings result; not failing the job" ;;
+      esac
+    - snyk monitor --all-projects --exclude=poetry.lock || true
+    - |
+      if [ "${SNYK_FAILED:-}" = "1" ]; then
+        curl -fsS -X POST -H 'Content-Type: application/json' \
+          -d '{"text":":rotating_light: Snyk found high+ vulns - check '"$CI_PIPELINE_URL"'"}' \
+          "$SLACK_WEBHOOK_URL" || true
+        exit 1
+      fi
+  allow_failure: true
+test:unit:
+  stage: test
+  image: node:${NODE_VERSION}
+  extends:
+    - .npm-cache
+    - .rules:code-paths
+  script:
+    - export DATABASE_URL="${TEST_DATABASE_URL}"
+    - npx vitest run --exclude="apps/infra-agent/**" --exclude="apps/research-agent/**" --exclude="apps/code-agent/**" --exclude="packages/quorum/src/index.test.ts"
+  environment:
+    name: stage
+    action: prepare
+test:critical:
+  stage: test
+  image: node:${NODE_VERSION}
+  extends:
+    - .npm-cache
+    - .rules:code-paths
+  script:
+    - export DATABASE_URL="${TEST_DATABASE_URL}"
+    - npm run test:critical
+  allow_failure: false
+  environment:
+    name: stage
+    action: prepare
+test:typecheck:
+  stage: test
+  image: node:${NODE_VERSION}
+  extends:
+    - .npm-cache
+    - .rules:code-paths
+  script:
+    - npx tsc --noEmit
+  allow_failure: false
+build:api:
+  stage: build
+  image: node:${NODE_VERSION}
+  extends:
+    - .npm-cache
+    - .rules:code-paths
+  script:
+    - npm run build -w @pdrift/api
+  allow_failure: false
+coderabbit:autofix:
+  stage: test
+  image: node:${NODE_VERSION}
+  extends: .npm-cache
+  before_script:
+    - npm ci --ignore-scripts --cache .npm
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+      when: manual
+  script:
+    - >-
+      npx tsx .claude/scripts/coderabbit_fix_agent.js
+      --mr-iid $CI_MERGE_REQUEST_IID
+      --project-id $CI_PROJECT_ID
+  allow_failure: true
+security:nightly:audit:
+  stage: security
+  image: node:${NODE_VERSION}
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule"'
+  before_script:
+    - npm ci --ignore-scripts --cache .npm
+  script:
+    - npm audit --omit=dev || AUDIT_FAILED=1
+    - |
+      if [ "${AUDIT_FAILED:-}" = "1" ]; then
+        curl -fsS -X POST -H 'Content-Type: application/json' \
+          -d '{"text":":warning: Nightly npm audit found issues - check '"$CI_PIPELINE_URL"'"}' \
+          "$SLACK_WEBHOOK_URL" || true
+        exit 1
+      fi
+  allow_failure: true
+security:nightly:semgrep:
+  stage: security
+  image: semgrep/semgrep:latest
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule"'
+  script:
+    - semgrep scan --config auto --severity ERROR apps/ packages/ || SEMGREP_FAILED=1
+    - |
+      if [ "${SEMGREP_FAILED:-}" = "1" ]; then
+        curl -fsS -X POST -H 'Content-Type: application/json' \
+          -d '{"text":":warning: Nightly semgrep scan found issues - check '"$CI_PIPELINE_URL"'"}' \
+          "$SLACK_WEBHOOK_URL" || true
+        exit 1
+      fi
+  allow_failure: true
+deploy:preflight:
+  stage: deploy
+  image: node:${NODE_VERSION}
+  extends: .npm-cache
+  script:
+    - npx tsx scripts/deploy/preflight.mts
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+  allow_failure: false
+verify:stage-env:
+  stage: deploy
+  image: node:${NODE_VERSION}
+  script:
+    - echo "Verifying GitLab stage environment wiring"
+    - 'echo "Branch: $CI_COMMIT_BRANCH"'
+    - 'echo "Environment: $CI_ENVIRONMENT_NAME"'
+  environment:
+    name: stage
+    deployment_tier: staging
+    action: verify
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "stage"'
+      changes:
+        - "apps/**/*"
+        - "packages/**/*"
+        - "scripts/**/*"
+        - "infra/**/*"
+        - ".do/**/*"
+        - "Dockerfile"
+        - "package.json"
+        - "package-lock.json"
+        - ".gitlab-ci.yml"
+        - "vercel.json"
+        - "tsconfig*.json"
+        - "vitest.config.*"

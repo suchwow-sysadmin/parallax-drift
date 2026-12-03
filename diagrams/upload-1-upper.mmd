@@ -1,0 +1,46 @@
+---
+config:
+  theme: neo-dark
+  flowchart:
+    nodeSpacing: 32
+    rankSpacing: 42
+    wrappingWidth: 230
+---
+flowchart LR
+  A["User clicks Upload video<br/>Selects file; supplies title and description"]
+  B["Browser requests an upload URL<br/>Authenticated API request"]
+  C{"JWT, rate limit and<br/>request schema accepted?"}
+  R["Reject request<br/>No upload URL issued"]
+  D["Resolve or create wallet-linked user<br/>Moderate title and description"]
+  E["Text moderation model with provider failover<br/>Context-aware safety scores and reasoning"]
+  F{"Moderation action?"}
+  G["Initial moderation status: approved"]
+  H["Initial moderation status: flagged"]
+  I["Initial moderation status: pending<br/>Upload request may continue"]
+  J["Create Livepeer asset<br/>Save video record: processing<br/>Return video ID and TUS endpoint"]
+  K["Browser sends video directly to Livepeer<br/>Resumable TUS transfer; API does not relay bytes"]
+  L["Livepeer processes video<br/>Playback identifier and media metadata become available"]
+  M["Webhook readiness handler<br/>Update asset state and invoke post-processing"]
+  N["Status reconciliation can recover<br/>ready videos missing a quorum result"]
+  O{"Atomic database claim acquired?<br/>Null or stale claim eligible"}
+  P["Another handler owns processing<br/>Skip duplicate invocation"]
+  A --> B
+  B --> C
+  C -->|No| R
+  C -->|Yes| D
+  D --> E
+  E --> F
+  F -->|Block| R
+  F -->|Allow| G
+  F -->|Flag or review| H
+  F -->|Thrown failure| I
+  G --> J
+  H --> J
+  I --> J
+  J --> K
+  K --> L
+  L --> M
+  N --> M
+  M --> O
+  O -->|No| P
+  O -->|Yes| OUT1(["Continue 1<br/>in lower panel"])

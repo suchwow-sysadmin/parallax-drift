@@ -1,0 +1,39 @@
+---
+config:
+  theme: neo-dark
+  flowchart:
+    nodeSpacing: 32
+    rankSpacing: 42
+    wrappingWidth: 230
+---
+flowchart LR
+  A["From Diagram 1: not blocked<br/>Flagged videos may still be analyzed"]
+  B["Available signals:<br/>title and description;<br/>audio transcript; timestamped frame descriptions"]
+  BK["In parallel with content analysis:<br/>attempt Storj backup of the asset"]
+  C{"Evidence builder available<br/>and transcript or description present?"}
+  D["Claim extraction model<br/>Identify factual Type A claims<br/>and generate search queries"]
+  E["Brave Search for factual claims<br/>Default concurrency one; rate-limit pauses<br/>Individual failed searches skipped"]
+  F["Assemble evidence snippets<br/>Rank by configured source trust<br/>Attach heuristic corroboration labels"]
+  G["Proceed without external evidence"]
+  H["Build one shared prompt bundle<br/>Bracket supplied text as input data<br/>Transcript capped at 8000 characters<br/>Up to five sources per claim; 150-character snippets"]
+  I["Compare title and description with transcript<br/>Compare transcript with frame descriptions<br/>Assess intent, presentation and retrieved evidence"]
+  J["Choose FACTUAL, FAKE or ART<br/>Satire and clearly labeled fiction are ART<br/>Return confidence from 0 to 1 and short reasoning"]
+  K["Also assess HARM independently<br/>incitement; dehumanization; defamation;<br/>harassment; anti-ai; ambiguous"]
+  Y["Evidence warning:<br/>trusted-result counts are not semantic corroboration<br/>Search retrieval does not prove a claim"]
+  A --> B
+  A --> BK
+  B --> C
+  C -->|Yes| D
+  D --> E
+  E --> F
+  C -->|No| G
+  D -->|Extraction failure| G
+  E -->|No usable evidence| G
+  F --> H
+  G --> H
+  H --> I
+  I --> J
+  J --> K
+  K --> OUT1(["Continue 1<br/>in lower panel"])
+  BK -->|Save path if backup succeeds| OUT2(["Continue 2<br/>in lower panel"])
+  F -.-> Y

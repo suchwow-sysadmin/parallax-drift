@@ -1,0 +1,49 @@
+---
+config:
+  theme: neo-dark
+  flowchart:
+    nodeSpacing: 32
+    rankSpacing: 42
+    wrappingWidth: 230
+---
+flowchart LR
+  L["Fan out identical messages<br/>Models do not receive one another's votes"]
+  P1["Slot 1: Groq<br/>Llama 3.3 70B"]
+  P2["Slot 2: Mistral Large<br/>Together Llama fallback if configured"]
+  P3["Slot 3: DeepInfra<br/>DeepSeek V3"]
+  P4["Slot 4: DeepInfra MiniMax M2.5<br/>Together Gemma fallback if configured"]
+  P5["Slot 5: DeepInfra<br/>Qwen 2.5 72B"]
+  M["Collect parsed votes using allSettled<br/>Up to two engine attempts per slot<br/>Final failures become null votes plus errors"]
+  N{"At least three<br/>non-null responses?"}
+  U["UNVERIFIED classification<br/>Confidence zero"]
+  O["Classification thresholds:<br/>FACTUAL: all responding agree<br/>FAKE: at least 60 percent and three votes<br/>ART: at least 60 percent and two votes"]
+  R["Record winning classification<br/>Mean confidence of votes for that classification<br/>Not a confidence-weighted vote"]
+  S["Independent HARM threshold:<br/>at least 75 percent and three flagging votes<br/>Full panel: four of five"]
+  T["Record HARM boolean and vote counts<br/>If flagged: most-voted subcategory<br/>Alphabetical tie-break"]
+  V["Persist quorum result and metadata<br/>Votes, reasoning, confidence, failures, timing, HARM<br/>Write moderation audit; save available transcript"]
+  W["FAKE also flags moderation for admin review<br/>Preserve blocked state<br/>Verification UI exposes verdict and model breakdown"]
+  X["PHASE 2 - proposed, not implemented here<br/>Use classification and HARM in economic eligibility<br/>Appeals, overrides and payout recalculation<br/>require future integration"]
+  IN1(["Continuation 1<br/>from upper panel"]) --> L
+  L --> P1
+  L --> P2
+  L --> P3
+  L --> P4
+  L --> P5
+  P1 --> M
+  P2 --> M
+  P3 --> M
+  P4 --> M
+  P5 --> M
+  M --> N
+  N -->|No; also no HARM consensus| U
+  N -->|Yes| O
+  O -->|No threshold met| U
+  O -->|Threshold met| R
+  N -->|Yes| S
+  S --> T
+  R --> V
+  U --> V
+  T --> V
+  IN2(["Continuation 2<br/>from upper panel"]) --> V
+  V --> W
+  W -.-> X

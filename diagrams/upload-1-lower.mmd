@@ -1,0 +1,38 @@
+---
+config:
+  theme: neo-dark
+  flowchart:
+    nodeSpacing: 32
+    rankSpacing: 42
+    wrappingWidth: 230
+---
+flowchart LR
+  Q{"Known asset duration<br/>exceeds 600 seconds?"}
+  X["Block video and stop this pipeline"]
+  S["Download asset to temporary workspace<br/>Probe media; extract audio and sampled frames"]
+  T["On successful extraction:<br/>transcribe audio and describe frames in parallel<br/>Frame sampling: 15-second intervals, jitter, cap 60"]
+  U["Visual safety model examines sampled images<br/>Batches of four; nudity, explicit and CSAM scores"]
+  V["Resolve playback URL<br/>Use CDN thumbnail-only safety fallback"]
+  W{"Any CSAM score at least 0.3<br/>or maximum safety score at least 0.7?"}
+  Y{"Aggregated safety result flagged?"}
+  Z["Persist flagged moderation status<br/>Continue analysis for review"]
+  AA["No new visual restriction<br/>Preserve earlier moderation state"]
+  AB["Continue to Diagram 2<br/>Carry available extracted signals"]
+  AC["Non-CSAM context allowances:<br/>classical artistic nudity capped at 0.5;<br/>medical or educational context capped at 0.4"]
+  AD["CSAM prompt has no context exception<br/>A model score is not a legal finding<br/>Sampling cannot establish absence"]
+  IN1(["Continuation 1<br/>from upper panel"]) --> Q
+  Q -->|Yes| X
+  Q -->|No or unknown| S
+  S --> T
+  T --> U
+  S -->|Whole extraction fails| V
+  V --> U
+  U --> W
+  W -->|Yes| X
+  W -->|No| Y
+  Y -->|Yes| Z
+  Y -->|No| AA
+  Z --> AB
+  AA --> AB
+  AC -.-> U
+  AD -.-> W
