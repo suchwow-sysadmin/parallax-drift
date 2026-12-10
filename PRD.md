@@ -1,40 +1,19 @@
 # MVP specification and implementation status
 
-This document replaces the early aspirational PRD with a source-backed
-inventory. Read [the README](README.md) for demo access and project status.
-Development is dormant; the items below are not commitments to new work.
+This document is an update. See [the README](README.md) for demo and project status.
 
-## Purpose
+# Purpose
 
-### Truth Verification As a Public Service
+## Truth Verification As a Public Service
 
-Parallax Drift is a MVP-level PoC of a decentralized video publishing and
-direct-to-creator micropayment platform using AI-quorum content analysis and
-agentic platform administration assistance. In an attempt to solve the several
-significant obstacles historically plaguing similar platforms, multi-model
-content evaluation is performed for every upload to produce inspectable
-classifications of factual claims, misinformation risk, and content identified
-as hate speech (itself being subject to the Overton window and cultural
-differences.) Automated "fact-checking" in practice is a significant challenge
-that we are attempting to establish as possible, reliable, and transparently
-reproducible, with our bar for a "factual" tag unanimous model consensus that
-even takes into account failover situations with fewer than 5 quorum models
-operating. Model consensus is not necessarily proof that a claim is true; one of
-the major goals of this platform is to systematically eliminate "fake news"
-through an implementation as bias-free as possible, but we also must issue the
-caveat that even the current implementation could be flawed, as well as future
-bugs, mistakes and hacks incorrectly categorizing content. We seek feedback,
-suggestions, and assistance identifying such faults throughout the platform,
-realizing this current presentation is conceptual.
+Parallax Drift is an MVP-level proof of concept for video publishing, direct creator payments, multi-model content analysis, and agent-assisted administration. Its verification panel uses
+open-weight model families so that the evaluation approach can be inspected and reproduced. The project modifies content from [claude-code-factchecker](https://github.com/suchwow-sysadmin/claude-code-factchecker), adding model-voting and confidence outputs.
 
-The upload path applies safety screening and can block or flag prohibited
-content; screening is not a guarantee that all CSAM or illegal-everywhere
-content is detected. All evaluating AI models are strictly open-source: their
-publicly available weights and licenses let others inspect the model choices and
-reproduce the evaluation approach rather than rely on opaque proprietary
-systems. Openness mitigates, but does not eliminate, model bias.
+ The platform is intended to be censorship-resistant with respect to free speech, while also intolerant of internationally-defined exploitation and abuse. It prohibits
+ CSAM, pornography, and other material defined
+ by the [Content Policy FAQ](https://parallaxdrift.net/faq/content-policy). Since no foreseeable method exists to verify age and consent, uploads undergo analysis prohibiting pornography site-wide.
 
-### Not For Profit
+### Profit is the problem
 
 We have concluded that the profit incentive itself is the root cause of many
 media platform failures. Video is by far more resource-intensive than text or
@@ -44,39 +23,21 @@ of the ad revenue creators embed into their content that creators are now forced
 to exhaust themselves not only supporting additional accounts on multiple social
 media platforms each requiring supplemental content, but performing lengthy
 in-video brand sponsorships that defeat the purpose of subscribing viewers
-desiring to avoid being overwhelmed with advertising in the first place. These
-platforms make little to no effort to address an explosion of verifiably-false
-and/or hateful content, preferring to grow rich upon the deluge of maliciously
-false, regressive content as audiences worldwide become more radicalized and
-miseducated. Furthermore, authoritarians in many countries persecute creators -
-especially journalists - who dare to speak truth to power, with de-platforming a
-permanent risk that for many is an irresolvable rupture to their income,
-algorithmic visiblity, and audience outreach.
+desiring to avoid being overwhelmed with advertising in the first place.
 
-Now creators have to contend with AI fighting for the blessing of the algorithm,
-as the value of human-originated creative work drifts downward to zero. As the
-formation of a non-profit entity poses signifcant but surmountable IRL obstacles
-regarding juridiction, by setting up the platform on a minimal-profit model, we
-hope to 1) solve truth-verification-as-a-service (potentially packaging this up
-)
+These platforms proliferate verifiably-false
+and/or hateful content, preferring to grow rich upon a deluge of awful as audiences worldwide become more radicalized and
+miseducated. Furthermore, authoritarians in many countries persecute creators and journalists daring to speak truth to power. De-platforming is a
+permanent risk presenting irresolvable rupture to their income, visiblity, and audience outreach.
 
 Parallax Drift rejects advertising as a means of income either for the platform
-or for creators because advertising invariably injects bias. The incentives that
-drive such a profit model have proven deeply detrimental to the world. Being
-beholden to advertisers negatively affects creators via withdrawn sponsorship,
-de-platforming, and in some regions, the government itself persecutes creators.
-We think that a content platform best supports free speech by straddling the
-line between arbitrary "fake news" and human trafficking. AI makes this
-possible.
+or for creators because advertising invariably injects bias.
 
-The verification workflow adapts the claim-and-evidence taxonomy from
-[claude-code-factchecker](https://github.com/suchwow-sysadmin/claude-code-factchecker),
-expanded to be agent-agnostic along with other modifications. Misinformation and
+The verification workflow adapts methods from
+[claude-code-factchecker](https://github.com/suchwow-sysadmin/claude-code-factchecker). Misinformation and
 hate speech (as-implemented, a "harm" tag with multiple subcategories) are
 candidates for inclusion in the proposed Phase 2 tokenomics system, which is
-intended to disincentivize problematic content and common attacks previously
-experienced by similar platforms. Published videos surface the resulting model
-classification, including a visible FAKE badge where applicable.
+intended to disincentivize problematic content and common attacks.
 
 Because there is no existing or anticipated technical method to verify both age
 and consent at scale, pornographic content is strictly prohitibted. Please see
@@ -109,6 +70,17 @@ suspended.
 | Administration     | Statistics, filtered queue, approve/block/flag actions, audit trail, deletion, stuck-item recovery and manual re-verification        | No staffing or response-time guarantee.                                                                                                                         |
 | Site gate          | Administrative emergency state and frontend redirection to a gate                                                                    | Not a shutdown of all backend API operations.                                                                                                                   |
 
+## Abuse resistance and CSAM prevention
+
+Parallax Drift treats preventing the distribution of CSAM and other exploitation
+as a core safety obligation: each upload receives computer-vision and text-based
+safety screening, while the [Content Policy FAQ](https://parallaxdrift.net/faq/content-policy)
+explains the wider prohibited-content and escalation rules.
+
+Because no foreseeable technical approach can verify age and consent at scale,
+pornography is prohibited sitewide; that is a safety boundary, not a moral
+judgment about consensual adult sexuality.
+
 ## Verification rules
 
 The design targets five logical voting slots with provider fallbacks on selected
@@ -131,26 +103,13 @@ administrative review without downgrading an existing blocked state.
 
 ## Storage and delivery
 
-A compromise has been made to rely on Livepeer as the primary
-media-processing/delivery integration during these early project phases, as
-video remains such a challenging medium to decentralize that we wish to first
-validate the economics. Upload creation requests IPFS storage; returned CIDs can
-be persisted and exposed through gateway links. Storj backup with signed
-fallback URLs was architected to run separately after safety screening but never
-implemented. None of these paths guarantees that every upload has every copy or
-that pinning lasts forever.
+Uploads go to IPFS storage while CIDs are exposed through gateway links. Livepeer permits video playback during the MVP. Uploads are currently limited to **ten minutes or less**.
 
-Production is intended to be fully self-hosted to maintain platform resilience
-and independence. This is a future operating model, not a description of the
-MVP's current hosted services.
+Given the near-certain likelihood that someone will try, any content scanner failures permitting upload of illegal content are temporarily backstopped by granting human admins the contingent ability to hide illegal CIDs from the UI.
 
-MVP uploads are limited to **ten minutes or less**. The maximum at scale remains
-undetermined, but significant inference, storage and bandwidth costs are
-expected to require a hard cutoff. IPFS retrieval performance depends on
-pinning, gateways, caching and peers; a production playback strategy must
-address latency and throughput separately from content addressing.
+## Developer API: present, likely permanently unimplemented
 
-## Developer API: present, not a finished commercial product
+Much effort has been spent both with and without AI assistance figuring out monetization strategies.
 
 This was developed as a funding pool support mechanism, with any overage going
 to full-time developers, AI inference, and administration costs. It is the only

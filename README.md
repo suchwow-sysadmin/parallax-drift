@@ -10,8 +10,8 @@ automated content judgments inspectable. It combines wallet identity, direct ETH
 tipping, distributed-storage integrations and multi-model analysis; sustainable
 economics and operational independence remain unfinished.
 
-Most of this documentation has been written by an AI coding agent after review
-by administrators.
+Most of this documentation has been written by an AI coding agent and then
+reviewed by administrators.
 
 ## Development is dormant
 
@@ -95,54 +95,76 @@ having demonstrated considerable difficulty with it. The votes, evidence and
 disagreements remain visible and open to challenge.
 
 Video is the starting point because it combines demanding delivery costs with
-persuasive power. The unresolved problem is paying both creators and the people
-who store and serve their work without recreating advertising-driven incentives.
-The MVP's tip button merely exercises a payment path; it is not whatsoever the
-completed creator-compensation model. The [Phase 2 roadmap](roadmap/README.md)
-plans out that unfinished work.
+high engagement. The MVP's tip button merely exercises a payment path; it is not
+whatsoever the completed creator-compensation model. The
+[Phase 2 roadmap](roadmap/README.md) plans that work.
 
-**Alternative infrastructure needs to exist before people urgently need it.**
-Building, testing and establishing trust in a publishing platform takes time;
-losing access to an existing platform can happen much faster. That is the reason
-to explore alternatives while existing services still work, rather than waiting
-for a crisis to begin.
+### Alternative infrastructure must exist before users realize they need it
 
-Product-market fit has not been established. This is an infrastructure
-experiment, not evidence of validated demand: can an advertising-free video
-platform fund creators, verification and delivery without rewarding
-misinformation or content floods? The MVP implements parts of that experiment;
-adoption and sustainable economics remain open questions.
+This is a complex project requiring extensive refinement, testing, and constant
+security patching. Product-market fit has not yet been established. because the
+point is not seeking profit.
 
 **Censorship resistance is a design goal, not a demonstrated property of the
-hosted MVP.** Hosting providers remain dependencies, and administrators can
-block or remove content and gate the site as a backstop during early operation.
-Full self-hosting and the proposed independent operator network aim to reduce
-dependence on single providers and operators; neither automatically removes
-moderation authority or guarantees resistance to shutdown.
+hosted MVP.** Hosting providers remain dependencies. During early operation,
+admins can block content and gate the site as a backstop. Self-hosting and the
+proposed independent operator network cannot automatically remove moderation
+authority or guarantee shutdown resistance in every circumstance.
 
-Future work includes defenses against coordinated AI-agent content floods and
-identifying mass-produced “slop,” building beyond the MVP's limited abuse
-controls. The target is abusive volume and manipulation—not agents uploading on
-a creator's behalf or AI-assisted creation—with the aim of restoring value to
-human creative work through an advertising-free cycle that sustains creators and
-platform costs.
+Future work includes defenses against coordinated AI-agent content floods,
+identifying mass-produced “slop,” DNS resilience via the Ethereum Name Service,
+and more. We expect the list of defensive features to grow pepetually. Amongst
+our early primary concerns are abusive volume and manipulation. At this time we
+do not regard AI-assisted media or creator agent initiated uploads as
+problematic.
 
-Development is dormant because it became impossible to both advance planned
-features and keep up with security patches within the project's available
-capacity. Security is particularly critical given the malicious attention a
-platform of this kind is expected to attract; resuming development requires
-sustainable capacity for that work, not just feature development. Future
-collaboration could focus on adversarial evaluation of model panels,
-decentralized video delivery, accessible alternatives to DNS, trust-and-safety
-pipelines, and payment-contract security. Evidence that an approach cannot work
-is useful too.
+## Why work has stopped
 
-The MVP grew out of roughly nine months of development. Its runtime and
-dependency stack now needs renewed maintenance: the documented snapshot uses
-Node 22 in CI, while the API Dockerfile uses Node 20 and the frontend uses
-Next.js 14. The planned remediation spans breaking major-version upgrades and
-compatibility work across the frontend framework, React and monitoring
-integrations, alongside wallet-stack dependency updates.
+This project is the result of 10+ years of brainstorming from entertainment
+industry veterans. We realized that if advertising-reliant streaming and opaque
+algorithms coincided with the emergence of AI, future human-originated creative
+work would likely not only be devoid of economic value, but ruinous to any
+arguments imploring a superintelligent AI to tolerate continued human existence.
+On the other hand, the existence of strong AI models is the key to making a
+project this complex realistically possible. If we truly are about to meet our
+end, at least we can say we spent our last months working intensely to make the
+world a better place.
+
+### Major upgrades needed throughout but break everything
+
+This MVP/PoC is the result of roughly nine months of development. The dependency
+stack now needs major maintenance: migrating the CI/CD pipepline from Node 22 to
+Node 24, the Dockerfile running the API is a travesty using Node 20, and the
+frontend uses Next.js 14. All upgrade paths break major features in every part
+of the stack. The wallet-stack dependencies occupy an ethers.js purgatorial
+suburb of hell to the point it may be easier to simply re-write it.
+
+### Security a huge priority
+
+Such attention has been paid to security that a standalone localhost pentesting
+environment was created, along with a forked red-team agent. It can be
+configured for any number of agents to throw everything plus the kitchen sink at
+it, but the project is now riddled with so many critical vulnerabilities that it
+has a password gate.
+
+We have a good idea of what we are up against and fully anticipate the onslaught
+of malicious behavior, content abuse, and economics gaming that have
+historically plagued other platforms.
+
+### Unimplemented and unvalidated economics present a huge gap
+
+All economic functions remain unimplemented, but detailed plans subjected to
+adversarial review exist for the majority of planned functions. We acknowledge
+that economics are not only the weakest part of the project, but make-or-break
+regarding incentive structure.
+
+### No governance tokens, no ICO tokens, no NFT scams
+
+We specifically do not plan to release any kind of governance token or promote
+any kind of ICO. We have not fully rejected incorporating a DAO, but we think it
+unlikely due to common vulnerabilities, even after undergoing security
+audits. Regular security audits are also likely too expensive and required too
+often for a tiny budget to manage.
 
 ## Explore the project
 
@@ -185,47 +207,28 @@ and independence**, rather than permanent dependence on the MVP's hosted
 services. IPFS retrieval alone does not replace a low-latency playback and
 delivery strategy.
 
-Blue-green deployment preparation includes a strategy, operational runbook, CI
-preflight, smoke checks and recovery helpers. Traffic switching and automatic
-recovery remain unfinished; the
-[CI/CD account](ci/README.md#blue-green-deployment-substantial-preparation-unfinished-integration)
+### Optional
+
+## Custom agent-orchestration workflow
+
+Each workstream has a worktree and sprint task list the roles coordinate with to eliminate scope creep and unnecessary test coverage. A Driver leads
+the sprint; a **Practicality Gatekeeper** gates additions, defaulting to cutting or deferring new work. An Adversarial Verifier attempts to reproduce or
+refute the implementation claims, while a Test Auditor examines tests that could pass despite broken behavior.
+
+## Public-facing AI support agent
+
+**Moderation Engine is an AI agent**, with intended scope including tech support, interactive onboarding for users unfamiliar with browser wallets, appeals, and eventually basic administration itself. The goal is to reduce human time on repetitive support tasks
+
+Wallet onboarding has been written but not integrated.
+
+## Blue-green deployment preparation
+
+Included to-date are a runbook, failover, CI
+preflight, etc. The
+[CI readme](ci/README.md#blue-green-deployment-substantial-preparation-unfinished-integration)
 describes what exists and what still needs connecting.
 
-## A custom agent-orchestration workflow
-
-Development also produced a project-specific orchestration workflow, used with
-Maestri, that separates implementation from scope control and verification. Each
-approved workstream has a branch and merge-request boundary. A Driver implements
-the change; a **Practicality Gatekeeper** challenges whether it belongs in
-scope, defaulting to cutting or deferring additions unless they block existing
-functionality or the pipeline. An Adversarial Verifier attempts to reproduce or
-refute the implementation claims, while a Test Auditor examines test and
-pipeline changes for checks that could pass despite broken behavior.
-
-Off-plan discoveries are recorded for explicit review instead of becoming
-unsolicited fixes. Sign-offs apply to the exact reviewed commit and must be
-renewed after further changes. This workflow is part of the project's
-engineering approach, separate from both the video-verification model panel and
-the public-facing Moderation Engine; it does not remove the need for ongoing
-security maintenance.
-
-## Moderation Engine: the public-facing AI agent
-
-**Moderation Engine is an AI agent**, intended to serve as the project's
-public-facing support and appeals contact. Its design places an agent persona
-between routine user interactions and the actual administrator's personal
-identity. The intended remit includes support questions and appeals across
-moderation-related situations; it is not a claim that there is no accountable
-human operator or that the agent guarantees anonymity.
-
-The existing wallet-help service is Moderation Engine. Support-bot code is
-available for future integration, but no additional integration is planned
-during this pause. **The appeals workflow remains unwritten**, including intake,
-escalation, resolution and any downstream reward recalculation. The
-upload-screening backend is a separate responsibility from this public-facing
-agent.
-
-## What's not found here
+# What's not here
 
 There is no native platform token, token sale, deployed reward-distribution
 economy, completed creator-subscription system, or published runnable
